@@ -1,8 +1,23 @@
-export default function Ex01() {
+import { useState } from "react";
 
-    return(
-        <>
-            <h1>Exercicio 01</h1>
-        </>
-    )
+export default function ThemeToggle() {
+  const [isDark, setIsDark] = useState(false);
+
+  return (
+    <div style={{
+      minHeight: "100vh",
+      backgroundColor: isDark ? "black" : "white",
+      color: isDark ? "white" : "black",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      justifyContent: "center",
+    }}>
+      <h1>Tema: {isDark ? "Dark" : "Light"}</h1>
+
+      <button onClick={() => setIsDark(!isDark)}>
+        Alternar tema
+      </button>
+    </div>
+  );
 }
